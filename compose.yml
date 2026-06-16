@@ -6,7 +6,7 @@ services:
       args:
         UID: 1000
         GID: 1000
-    container_name: laravel12-app
+    container_name: stabilized-app
     working_dir: /var/www/html
     volumes:
       - ./:/var/www/html
@@ -15,7 +15,7 @@ services:
 
   web:
     image: nginx:alpine
-    container_name: laravel12-web
+    container_name: stabilized-web
     ports:
       - "8080:80"
     volumes:
@@ -26,11 +26,11 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: laravel12-db
+    container_name: stabilized-db
     environment:
-      MYSQL_DATABASE: laravel
-      MYSQL_USER: laravel
-      MYSQL_PASSWORD: laravel
+      MYSQL_DATABASE: stabilized
+      MYSQL_USER: fernando
+      MYSQL_PASSWORD: admin
       MYSQL_ROOT_PASSWORD: root
     ports:
       - "3307:3306"

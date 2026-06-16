@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -22,6 +23,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'perfil_id',
     ];
 
     /**
@@ -50,5 +52,15 @@ class User extends Authenticatable
     public function phones(): HasMany
     {
         return $this->hasMany(Phone::class);
+    }
+
+    public function perfil(): BelongsTo
+    {
+        return $this->belongsTo(Perfil::class);
+    }
+
+    public function hasRole(string $role): bool
+    {
+        return $this->perfil && strtolower($this->perfil->nome) === strtolower($role);
     }
 }
