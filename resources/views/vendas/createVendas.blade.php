@@ -35,18 +35,7 @@
                         <label>Comprador:</label>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="input-field col s12">
-                        <i class="material-icons prefix">person</i>
-                        <select name="cliente_id" id="cliente_id">
-                            <option value="" disabled selected>Selecione o Cliente</option>
-                            @foreach($clientes as $cliente)
-                                <option value="{{ $cliente->id }}">{{ $cliente->name }}</option>
-                            @endforeach
-                        </select>
-                        <label>Cliente:</label>
-                    </div>
-                </div>
+                <!-- Campo de cliente removido: comprador é o usuário autenticado -->
                 <div class="row">
                     <div class="input-field col s12">
                         <i class="material-icons prefix">person_pin</i>

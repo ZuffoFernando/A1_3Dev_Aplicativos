@@ -76,15 +76,12 @@ class vendaController extends Controller
     { 
         // Validação de campos existentes para veículos e clientes, além de campos obrigatórios
         $request->validate([
-            'cliente_id'      => 'required|exists:clientes,id',
             'veiculo_id'      => 'required|unique:vendas,veiculo_id|exists:veiculos,id',
             'valorVenda'     => 'required|numeric',
             'formaPagamento' => 'required|max:255',
             'dataVenda'      => 'required|date',
             'vendedor_id'    => 'nullable|exists:users,id',
         ], [
-            'cliente_id.required'      => 'Selecione um cliente!',
-            'cliente_id.exists'        => 'Cliente inválido.',
             'veiculo_id.required'      => 'Selecione um veículo!',
             'veiculo_id.unique'        => 'Este veículo já foi vendido!',
             'valorVenda.required'     => 'Informe o valor final da venda!',
@@ -94,9 +91,12 @@ class vendaController extends Controller
         ]);
  
         $veiculo = Veiculo::findOrFail($request->veiculo_id);
- 
+
         $venda = new Venda;
-        $venda->cliente_id = $request->cliente_id;
+        // Tenta mapear o usuário autenticado para um registro em clientes (pelo email).
+        // Se existir, usa o id; caso contrário, deixa cliente_id nulo (campo agora é nullable).
+        $clienteModel = Cliente::where('email', Auth::user()->email)->first();
+        $venda->cliente_id = $clienteModel ? $clienteModel->id : null;
         $venda->veiculo_id = $request->veiculo_id;
         $venda->user_id = Auth::id();
         $venda->vendedor_id = $request->vendedor_id ?? $veiculo->user_id;
